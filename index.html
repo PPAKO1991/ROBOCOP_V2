@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJEKT ROBOCOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section class="panel intro-panel" id="startScreen">
+      <div class="intro-top">
+        <div class="intro-copy">
+          <p class="eyebrow">Arcade // Cyber Patrol</p>
+          <h1>PROJEKT ROBOCOP</h1>
+          <p class="lede">
+            Steruj robocopem, zbieraj ogniwa energii, unikaj wirusow i podbij ranking graczy.
+          </p>
+          <button type="button" id="musicToggle" class="ghost-button music-button">Muzyka: ON</button>
+        </div>
+        <img src="logo.png" alt="Logo Projekt Robocop" class="intro-logo">
+      </div>
+
+      <div class="start-grid">
+        <form id="startForm" class="card control-card">
+          <label for="nickname">Nick ROBOCOPA</label>
+          <input id="nickname" name="nickname" type="text" maxlength="14" placeholder="Wpisz nick" autocomplete="nickname" required>
+          <button type="submit">Start gry</button>
+          <p class="hint">Kazde rozpoczecie gry wymaga wpisania nicku.</p>
+        </form>
+
+        <aside class="card score-card">
+          <div class="score-header">
+            <h2>Ranking graczy</h2>
+            <button type="button" id="resetScores" class="ghost-button">Wyczysc ranking</button>
+          </div>
+          <ol id="leaderboard" class="leaderboard"></ol>
+          <p id="emptyLeaderboard" class="empty-state">Brak zapisanych wynikow. Czas ustanowic pierwszy rekord.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel game-panel hidden" id="gameScreen">
+      <header class="hud">
+        <div>
+          <p class="hud-label">Gracz</p>
+          <strong id="playerName">-</strong>
+        </div>
+        <div>
+          <p class="hud-label">Wynik</p>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div>
+          <p class="hud-label">Zycia</p>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div>
+          <p class="hud-label">Poziom</p>
+          <strong id="levelValue">1</strong>
+        </div>
+        <button type="button" id="backToMenu" class="ghost-button">Menu start</button>
+      </header>
+
+      <div class="game-stage">
+        <canvas id="gameCanvas" width="560" height="560" aria-label="Gra Projekt Robocop"></canvas>
+        <div class="side-info">
+          <div class="card mission-card">
+            <h2>Misja</h2>
+            <p>Zbierz wszystkie ogniwa i bonusowe rdzenie. Po zebraniu rdzenia wirusy staja sie podatne.</p>
+          </div>
+          <div class="card controls-card">
+            <h2>Sterowanie</h2>
+            <p>Strzalki lub WASD</p>
+          </div>
+          <div class="card status-card">
+            <h2>Status</h2>
+            <p id="statusMessage">Przygotowanie do startu...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="gameOverModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <p class="eyebrow">Mission Report</p>
+      <h2 id="gameOverTitle">Koniec gry</h2>
+      <p class="modal-lede">ROBOCOP zakonczyl misje. Oto rezultat tej rundy.</p>
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span>Wynik</span>
+          <strong id="finalScoreValue">0</strong>
+        </div>
+        <div class="modal-stat">
+          <span>Poziom</span>
+          <strong id="finalLevelValue">1</strong>
+        </div>
+        <div class="modal-stat modal-stat-wide">
+          <span>Ranking</span>
+          <strong id="finalPlacementValue">Poza rankingiem</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="gameOverReplay" class="ghost-button">Zagraj ponownie</button>
+        <button type="button" id="gameOverConfirm">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
